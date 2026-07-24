@@ -17,9 +17,10 @@ output "HDMI-A-1" {
   position x=0 y=0
 }
 
-output "HDMI-A-2" {
+output "DP-1" {
   mode "4096x2160@30.0"
   position x=5560 y=0
+  transform "270"
 }
 
 

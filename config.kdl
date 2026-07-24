@@ -40,7 +40,8 @@ input {
     xkb {
       layout "us-esc-grave"
       model "pc86"
-      options "compose:ralt,caps:escape"
+      //options "compose:ralt,caps:escape"
+      options "compose:menu,caps:escape"
       rules ""
     }
 
