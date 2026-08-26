@@ -1,4 +1,3 @@
-spawn-at-startup "mako"
 screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
 prefer-no-csd
@@ -123,17 +122,10 @@ binds {
   // -----------
 
   Mod+Return { spawn "kitty"; }
-  Mod+D {
-    spawn "rofi" "-matching" "fuzzy" "-show" "combi";
-  }
 
-  XF86AudioRaiseVolume {
-    spawn "pamixer" "--allow-boost" "-i" "5"
-  }
-
-  XF86AudioLowerVolume {
-    spawn "pamixer" "--allow-boost" "-d" "5"
-  }
+  // Mod+D and the XF86Audio* keys are left to the shell: when Ambxst is
+  // running they arrive through its generated config, and a duplicate
+  // definition here would shadow it.
 
   Mod+Q { close-window; }
 
@@ -242,5 +234,6 @@ gestures {
 
 }
 
+include "daemons.kdl"
 include "wallpaper-keys.kdl"
 include "setup.kdl"

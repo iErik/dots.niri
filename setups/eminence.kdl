@@ -24,3 +24,8 @@ output "DP-1" {
 }
 
 
+
+// Ambxst. Written by the dots.ambxst home-manager module and included
+// last, so the shell's generated binds and rules take precedence over
+// the ones in config.kdl (includes are positional).
+include "../ambxst.kdl"

@@ -95,6 +95,18 @@ in {
         "Set to null to not include any.";
     };
 
+    mako = {
+      enable = mkOption {
+        type = types.bool;
+        default = true;
+        description =
+          "Whether to install mako and spawn it at session " +
+          "start. Turn this off when something else owns " +
+          "org.freedesktop.Notifications - only one " +
+          "notification daemon can hold that name.";
+      };
+    };
+
     wallpapers = {
       enable = mkOption {
         type = types.bool;
@@ -248,12 +260,13 @@ in {
       location = "~/Dots/Wallpapers";
     };
 
-    home.packages = [
-      pkgs.mako
-    ] ++ lib.optionals cfg.wallpapers.enable [
-      wallpaperScript
-      wallpaperDaemonScript
-    ];
+    home.packages =
+      lib.optionals cfg.mako.enable [
+        pkgs.mako
+      ] ++ lib.optionals cfg.wallpapers.enable [
+        wallpaperScript
+        wallpaperDaemonScript
+      ];
 
     systemd.user.services.niri-wallpaper-daemon = mkIf cfg.wallpapers.enable {
       Unit = {
@@ -272,6 +285,9 @@ in {
         WantedBy = [ "graphical-session.target" ];
       };
     };
+
+    home.file."${cfg.directory}/daemons.kdl".text =
+      lib.optionalString cfg.mako.enable ''spawn-at-startup "mako"'';
 
     home.file."${cfg.directory}/setup.kdl".text =
       lib.optionalString (cfg.setup != null)
