@@ -10,7 +10,7 @@
     wallpapers.inputs.awww.follows = "awww";
   };
 
-  outputs = { self, nixpkgs, wallpapers }: {
+  outputs = { self, nixpkgs, awww, wallpapers }: {
     homeManagerModules = {
       default = self.homeManagerModules.dots;
       dots = import ./nix/default.nix self wallpapers;
