@@ -4,7 +4,6 @@
       "inputs": {
         "flake-compat": "flake-compat",
         "nixpkgs": [
-          "wallpapers",
           "nixpkgs"
         ],
         "rust-overlay": "rust-overlay"
@@ -57,6 +56,7 @@
     },
     "root": {
       "inputs": {
+        "awww": "awww",
         "nixpkgs": "nixpkgs",
         "wallpapers": "wallpapers"
       }
@@ -64,7 +64,6 @@
     "rust-overlay": {
       "inputs": {
         "nixpkgs": [
-          "wallpapers",
           "awww",
           "nixpkgs"
         ]
@@ -85,7 +84,9 @@
     },
     "wallpapers": {
       "inputs": {
-        "awww": "awww",
+        "awww": [
+          "awww"
+        ],
         "nixpkgs": [
           "nixpkgs"
         ]
