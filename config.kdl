@@ -117,6 +117,13 @@ layout {
   struts { }
 }
 
+// Per-machine setup, and through it whatever shell this machine runs.
+// Position matters: niri merges `layout` key by key and lets the *last*
+// definition of a bind win, so including this here puts the shell's
+// appearance on top of the layout block above while leaving the binds
+// below free to override the shell's defaults.
+include "setup.kdl"
+
 binds {
   // 1.0 - Spawn
   // -----------
@@ -224,6 +231,15 @@ binds {
 
   Mod+Shift+Minus { set-window-height "-5%"; }
   Mod+Shift+Equal { set-window-height "+5%"; }
+
+  // 5.0 - Shell
+  // -----------
+  // Ambxst binds these to Mod+L and Mod+V by default, but the binds above
+  // claim both keys and this block is the one that wins. Its close-window on
+  // Mod+C needs no new home — Mod+Q already does that.
+
+  Mod+Shift+L { spawn-sh "ambxst lock"; }
+  Mod+Shift+V { spawn-sh "ambxst run clipboard"; }
 }
 
 animations {
@@ -236,4 +252,3 @@ gestures {
 
 include "daemons.kdl"
 include "wallpaper-keys.kdl"
-include "setup.kdl"
