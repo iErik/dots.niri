@@ -286,6 +286,11 @@ in {
       };
     };
 
+    # Custom XKB layouts referenced by config.kdl. xkbcommon searches
+    # ~/.config/xkb, so niri picks these up without any system config.
+    xdg.configFile."xkb/symbols/us-esc-grave".source =
+      ../xkb/symbols/us-esc-grave;
+
     home.file."${cfg.directory}/daemons.kdl".text =
       lib.optionalString cfg.mako.enable ''spawn-at-startup "mako"'';
 

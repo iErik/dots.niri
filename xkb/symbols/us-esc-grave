@@ -1,0 +1,18 @@
+// US layout with the Escape and grave keys swapped.
+//
+// XKB never sees the Fn key: the keyboard firmware handles it and sends a
+// different keycode instead. This layout relies on the keyboard sending
+// <ESC> for Fn+grave, which is how most compact boards with a combined
+// Esc/grave key behave. On a board with a separate Esc key, that key
+// types grave instead.
+//
+// Deployed to ~/.config/xkb/symbols/ by nix/default.nix.
+
+default partial alphanumeric_keys
+xkb_symbols "basic" {
+    include "us(basic)"
+    name[Group1] = "English (US, Esc and grave swapped)";
+
+    key <TLDE> { [ Escape ] };
+    key <ESC>  { [ grave, asciitilde ] };
+};
